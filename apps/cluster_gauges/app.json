@@ -1,0 +1,635 @@
+{
+  "id": "cluster_gauges",
+  "title": "Cluster Gauges",
+  "description": "Boost, ignition timing, AFR, lambda, intake air, EGT (calculated) and oil temperature on the instrument cluster, through cluster-render",
+  "version": "1.0.0",
+  "vendor": "custom",
+  "loggingId": "OAB1",
+  "iconGlyph": "gauge",
+  "autostart": true,
+  "mguHmi": [
+    "ID7"
+  ],
+  "requires": {
+    "idrive7-renderd": "2.1.15"
+  },
+  "signals": {
+    "de.bmw.infotainment.vehicle.CDS": {
+      "statusEngineTemperature": "rs"
+    },
+    "com.harman.infotainment.systemfunctions.tasu.tasu.InternalTasu": {
+      "_instances": "SystemFunctionsInternalTasuInst1",
+      "_methods": [
+        "sendTasuRequest"
+      ],
+      "_broadcasts": [
+        "sendTasuResponse"
+      ]
+    }
+  },
+  "screens": [
+    {
+      "name": "MAIN",
+      "kind": "canvas",
+      "title": "Cluster Gauges",
+      "buttons": [
+        [
+          "BTN_SETTINGS",
+          "Settings"
+        ]
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "key": "cluster",
+      "label": "Show on cluster",
+      "type": "choice",
+      "default": "on",
+      "options": [
+        [
+          "off",
+          "Off"
+        ],
+        [
+          "on",
+          "On"
+        ],
+        [
+          "test",
+          "Test frame (sample values)"
+        ]
+      ]
+    },
+    {
+      "key": "target",
+      "label": "Draw on",
+      "type": "choice",
+      "default": "panel",
+      "options": [
+        [
+          "panel",
+          "Instrument cluster"
+        ],
+        [
+          "hud",
+          "Head-up display"
+        ]
+      ]
+    },
+    {
+      "key": "position",
+      "label": "Position on the cluster",
+      "type": "choice",
+      "default": "bottom",
+      "options": [
+        [
+          "bottom",
+          "Bottom centre"
+        ],
+        [
+          "top",
+          "Top centre"
+        ],
+        [
+          "middle",
+          "Middle"
+        ],
+        [
+          "left",
+          "Bottom left"
+        ],
+        [
+          "right",
+          "Bottom right"
+        ]
+      ]
+    },
+    {
+      "key": "moveX",
+      "label": "Move right / left",
+      "type": "number",
+      "unit": "px",
+      "default": 0,
+      "steps": [
+        -600,
+        -580,
+        -560,
+        -540,
+        -520,
+        -500,
+        -480,
+        -460,
+        -440,
+        -420,
+        -400,
+        -380,
+        -360,
+        -340,
+        -320,
+        -300,
+        -280,
+        -260,
+        -240,
+        -220,
+        -200,
+        -180,
+        -160,
+        -140,
+        -120,
+        -100,
+        -80,
+        -60,
+        -40,
+        -20,
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        260,
+        280,
+        300,
+        320,
+        340,
+        360,
+        380,
+        400,
+        420,
+        440,
+        460,
+        480,
+        500,
+        520,
+        540,
+        560,
+        580,
+        600
+      ]
+    },
+    {
+      "key": "moveY",
+      "label": "Move down / up",
+      "type": "number",
+      "unit": "px",
+      "default": 0,
+      "steps": [
+        -300,
+        -290,
+        -280,
+        -270,
+        -260,
+        -250,
+        -240,
+        -230,
+        -220,
+        -210,
+        -200,
+        -190,
+        -180,
+        -170,
+        -160,
+        -150,
+        -140,
+        -130,
+        -120,
+        -110,
+        -100,
+        -90,
+        -80,
+        -70,
+        -60,
+        -50,
+        -40,
+        -30,
+        -20,
+        -10,
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        210,
+        220,
+        230,
+        240,
+        250,
+        260,
+        270,
+        280,
+        290,
+        300
+      ]
+    },
+    {
+      "key": "size",
+      "label": "Size",
+      "type": "number",
+      "unit": "%",
+      "default": 100,
+      "steps": [
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        150
+      ]
+    },
+    {
+      "key": "cardBg",
+      "label": "Card background",
+      "type": "choice",
+      "default": "box",
+      "options": [
+        [
+          "box",
+          "Dark box"
+        ],
+        [
+          "clear",
+          "None (see-through)"
+        ]
+      ]
+    },
+    {
+      "key": "showBoost",
+      "label": "Show boost",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "showTiming",
+      "label": "Show ignition timing",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "showAfr",
+      "label": "Show AFR",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "showLambda",
+      "label": "Show lambda",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "showIat",
+      "label": "Show intake air temperature",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "showEgt",
+      "label": "Show EGT",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "showOil",
+      "label": "Show oil temperature",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "boostUnit",
+      "label": "Boost unit",
+      "type": "choice",
+      "default": "bar",
+      "options": [
+        [
+          "bar",
+          "bar"
+        ],
+        [
+          "psi",
+          "psi"
+        ]
+      ]
+    },
+    {
+      "key": "stoich",
+      "label": "Fuel (AFR = lambda x this)",
+      "type": "number",
+      "unit": ":1",
+      "default": 14.7,
+      "steps": [
+        14.7,
+        14.1,
+        13.0,
+        12.3,
+        11.5,
+        9.8
+      ],
+      "labels": {
+        "14.7": "Petrol 14.7",
+        "14.1": "E10 14.1",
+        "13": "E30 13.0",
+        "12.3": "E40 12.3",
+        "11.5": "E50 11.5",
+        "9.8": "E85 9.8"
+      }
+    },
+    {
+      "key": "leanAt",
+      "label": "Lean warning under boost at lambda",
+      "type": "number",
+      "unit": "",
+      "default": 0.95,
+      "steps": [
+        0.85,
+        0.88,
+        0.9,
+        0.92,
+        0.95,
+        0.98,
+        1.0
+      ]
+    },
+    {
+      "key": "egtFrom",
+      "label": "EGT from (DME model)",
+      "type": "choice",
+      "default": "auto",
+      "options": [
+        [
+          "auto",
+          "Auto"
+        ],
+        [
+          "manifold",
+          "Manifold / engine-out"
+        ],
+        [
+          "aftercat",
+          "After the catalyst"
+        ]
+      ]
+    },
+    {
+      "key": "egtWarn",
+      "label": "EGT warm at",
+      "type": "number",
+      "unit": "°C",
+      "default": 900,
+      "steps": [
+        750,
+        800,
+        850,
+        900,
+        950
+      ],
+      "unitBy": "tempUnit",
+      "units": {
+        "f": {
+          "unit": "°F",
+          "mul": 1.8,
+          "add": 32
+        }
+      }
+    },
+    {
+      "key": "egtCrit",
+      "label": "EGT hot at",
+      "type": "number",
+      "unit": "°C",
+      "default": 980,
+      "steps": [
+        850,
+        900,
+        950,
+        980,
+        1000,
+        1050
+      ],
+      "unitBy": "tempUnit",
+      "units": {
+        "f": {
+          "unit": "°F",
+          "mul": 1.8,
+          "add": 32
+        }
+      }
+    },
+    {
+      "key": "iatWarn",
+      "label": "IAT warm at",
+      "type": "number",
+      "unit": "°C",
+      "default": 50,
+      "steps": [
+        35,
+        40,
+        45,
+        50,
+        55,
+        60
+      ],
+      "unitBy": "tempUnit",
+      "units": {
+        "f": {
+          "unit": "°F",
+          "mul": 1.8,
+          "add": 32
+        }
+      }
+    },
+    {
+      "key": "iatCrit",
+      "label": "IAT hot at",
+      "type": "number",
+      "unit": "°C",
+      "default": 65,
+      "steps": [
+        50,
+        55,
+        60,
+        65,
+        70,
+        80
+      ],
+      "unitBy": "tempUnit",
+      "units": {
+        "f": {
+          "unit": "°F",
+          "mul": 1.8,
+          "add": 32
+        }
+      }
+    },
+    {
+      "key": "oilCold",
+      "label": "Oil is cold below",
+      "type": "number",
+      "unit": "°C",
+      "default": 80,
+      "steps": [
+        60,
+        70,
+        75,
+        80,
+        85,
+        90
+      ],
+      "unitBy": "tempUnit",
+      "units": {
+        "f": {
+          "unit": "°F",
+          "mul": 1.8,
+          "add": 32
+        }
+      }
+    },
+    {
+      "key": "oilWarn",
+      "label": "Oil warm at",
+      "type": "number",
+      "unit": "°C",
+      "default": 125,
+      "steps": [
+        110,
+        115,
+        120,
+        125,
+        130
+      ],
+      "unitBy": "tempUnit",
+      "units": {
+        "f": {
+          "unit": "°F",
+          "mul": 1.8,
+          "add": 32
+        }
+      }
+    },
+    {
+      "key": "oilCrit",
+      "label": "Oil hot at",
+      "type": "number",
+      "unit": "°C",
+      "default": 135,
+      "steps": [
+        120,
+        125,
+        130,
+        135,
+        140,
+        145
+      ],
+      "unitBy": "tempUnit",
+      "units": {
+        "f": {
+          "unit": "°F",
+          "mul": 1.8,
+          "add": 32
+        }
+      }
+    },
+    {
+      "key": "tempUnit",
+      "label": "Temperature unit",
+      "type": "choice",
+      "default": "c",
+      "options": [
+        [
+          "c",
+          "Celsius"
+        ],
+        [
+          "f",
+          "Fahrenheit"
+        ]
+      ]
+    },
+    {
+      "key": "theme",
+      "label": "Colour theme",
+      "type": "choice",
+      "default": "m_red",
+      "options": [
+        [
+          "m_red",
+          "M Red"
+        ],
+        [
+          "m_tricolour",
+          "M Tricolour"
+        ],
+        [
+          "ice",
+          "Ice White"
+        ],
+        [
+          "amber",
+          "Night Amber"
+        ]
+      ]
+    },
+    {
+      "key": "renderer",
+      "label": "Renderer",
+      "type": "choice",
+      "default": "auto",
+      "options": [
+        [
+          "auto",
+          "GPU 60 fps (default)"
+        ],
+        [
+          "software",
+          "Software"
+        ]
+      ]
+    },
+    {
+      "key": "demo",
+      "label": "Demo data",
+      "type": "choice",
+      "default": "auto",
+      "options": [
+        [
+          "auto",
+          "Auto (until the car answers)"
+        ],
+        [
+          "on",
+          "Always"
+        ],
+        [
+          "off",
+          "Never"
+        ]
+      ]
+    }
+  ]
+}
